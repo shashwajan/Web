@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF3B00" />
   <title>SHASHWAJAN AKINAPELLY — AI/ML &amp; Full-Stack Developer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-loading">
 
@@ -80,7 +82,7 @@
       <div class="hero-meta-row">
         <span class="mono-tag">[ ID: SHASHWAJAN AKINAPELLY ]</span>
         <span class="mono-tag">AI/ML &amp; FULL-STACK DEVELOPER</span>
-        <span class="mono-tag">[ INDEX: 00—06 ]</span>
+        <span class="mono-tag">[ KEYS: 1–6 DRAWER / ESC CLOSE ]</span>
       </div>
 
       <div class="hero-title-stack">
@@ -155,7 +157,7 @@
     <section class="section-dark projects-section storyboard-band" id="projects" data-stage="02_WORK">
       <div class="section-header-bar dark-border">
         <span class="mono-tag">[ 02 // SELECTED SYSTEMS &amp; BUILDS ]</span>
-        <span class="mono-tag">CLICK ANY ROW FOR SPEC SHEET</span>
+        <span class="mono-tag">CLICK ROW OR PRESS 1–6</span>
       </div>
       <div class="projects-headline-wrap">
         <h2 class="section-display">WORK<span class="accent-text">_INDEX</span></h2>
@@ -198,15 +200,24 @@
     <section class="section-dark certs-section storyboard-band" id="credentials" data-stage="04_CERTS">
       <div class="section-header-bar dark-border">
         <span class="mono-tag">[ 04 // VERIFIED CREDENTIALS ]</span>
-        <span class="mono-tag">CLICK ID TO COPY</span>
+        <span class="mono-tag" id="certCountTag">07 RECORDS</span>
       </div>
       <div class="certs-top">
         <h2 class="section-display">CERTS<span class="accent-text">.LOG</span></h2>
-        <div class="filter-bar" role="tablist" aria-label="Filter certifications by issuer">
-          <button class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">ALL (07)</button>
-          <button class="filter-btn" data-filter="Anthropic" role="tab" aria-selected="false">ANTHROPIC (05)</button>
-          <button class="filter-btn" data-filter="Databricks" role="tab" aria-selected="false">DATABRICKS (01)</button>
-          <button class="filter-btn" data-filter="HCLTech" role="tab" aria-selected="false">HCLTECH (01)</button>
+        <div class="certs-controls">
+          <input
+            type="search"
+            id="certSearch"
+            class="cert-search"
+            placeholder="FILTER TITLE / SKILL / ID..."
+            aria-label="Search certifications"
+          />
+          <div class="filter-bar" role="tablist" aria-label="Filter certifications by issuer">
+            <button class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">ALL (07)</button>
+            <button class="filter-btn" data-filter="Anthropic" role="tab" aria-selected="false">ANTHROPIC (05)</button>
+            <button class="filter-btn" data-filter="Databricks" role="tab" aria-selected="false">DATABRICKS (01)</button>
+            <button class="filter-btn" data-filter="HCLTech" role="tab" aria-selected="false">HCLTECH (01)</button>
+          </div>
         </div>
       </div>
       <div class="cert-ledger" id="certLedger"></div>
@@ -223,7 +234,7 @@
         <p class="mono-tag muted">AI/ML &amp; FULL-STACK DEVELOPER</p>
       </div>
       <div class="footer-meta">
-        <span class="mono-tag">MODULES: HTML / CSS / JSON / SVG / JS</span>
+        <span class="mono-tag">MODULES: HTML / CSS / JSON / SVG / WEBMANIFEST / JS</span>
         <span class="mono-tag">EDITION: SWISS BRUTALIST KINETIC</span>
         <span class="mono-tag accent-text">© 2026 — ALL RIGHTS RESERVED</span>
       </div>
@@ -235,7 +246,11 @@
   <aside class="project-drawer" id="projectDrawer" aria-hidden="true" aria-label="Project Details">
     <div class="drawer-header">
       <span class="mono-tag" id="drawerIndex">PROJECT // 01</span>
-      <button class="drawer-close" id="drawerClose" aria-label="Close detail drawer">CLOSE [ESC]</button>
+      <div class="drawer-actions">
+        <button class="drawer-nav-btn" id="drawerPrev" aria-label="Previous project">PREV</button>
+        <button class="drawer-nav-btn" id="drawerNext" aria-label="Next project">NEXT</button>
+        <button class="drawer-close" id="drawerClose" aria-label="Close detail drawer">CLOSE [ESC]</button>
+      </div>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>

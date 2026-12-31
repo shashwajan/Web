@@ -92,6 +92,9 @@ const FALLBACK_DATA = {
 };
 
 let PORTFOLIO_DATA = FALLBACK_DATA;
+let activeIssuer = "All";
+let activeQuery = "";
+let activeProjectIdx = 0;
 
 async function loadPortfolioData() {
   try {
@@ -148,7 +151,7 @@ function renderProjects() {
 
   list.querySelectorAll(".project-row").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openDrawer(PORTFOLIO_DATA.projects[Number(btn.getAttribute("data-project-idx"))]);
+      openDrawer(Number(btn.getAttribute("data-project-idx")));
     });
   });
 }
@@ -173,13 +176,28 @@ function renderStack() {
     .join("");
 }
 
-function renderCerts(filter = "All") {
+function renderCerts() {
   const ledger = document.getElementById("certLedger");
+  const countTag = document.getElementById("certCountTag");
   if (!ledger) return;
-  const list =
-    filter === "All"
-      ? PORTFOLIO_DATA.certifications
-      : PORTFOLIO_DATA.certifications.filter((c) => c.issuer === filter);
+
+  const q = activeQuery.trim().toLowerCase();
+  const list = PORTFOLIO_DATA.certifications.filter((c) => {
+    const matchesIssuer = activeIssuer === "All" || c.issuer === activeIssuer;
+    if (!matchesIssuer) return false;
+    if (!q) return true;
+    const haystack = `${c.title} ${c.issuer} ${c.skills} ${c.id || ""}`.toLowerCase();
+    return haystack.includes(q);
+  });
+
+  if (countTag) {
+    countTag.textContent = `${String(list.length).padStart(2, "0")} RECORDS`;
+  }
+
+  if (!list.length) {
+    ledger.innerHTML = `<div class="cert-empty">NO MATCHING CREDENTIALS FOR "${activeQuery.toUpperCase()}".</div>`;
+    return;
+  }
 
   ledger.innerHTML = list
     .map(
@@ -216,11 +234,17 @@ function renderCerts(filter = "All") {
 const drawer = document.getElementById("projectDrawer");
 const backdrop = document.getElementById("drawerBackdrop");
 const drawerClose = document.getElementById("drawerClose");
+const drawerPrev = document.getElementById("drawerPrev");
+const drawerNext = document.getElementById("drawerNext");
 const drawerIndex = document.getElementById("drawerIndex");
 const drawerBody = document.getElementById("drawerBody");
 
-function openDrawer(project) {
-  if (!drawer || !backdrop || !drawerBody) return;
+function openDrawer(idx) {
+  const projects = PORTFOLIO_DATA.projects;
+  if (!projects.length || !drawer || !backdrop || !drawerBody) return;
+  activeProjectIdx = (idx + projects.length) % projects.length;
+  const project = projects[activeProjectIdx];
+
   drawerIndex.textContent = `PROJECT // ${project.index}`;
   drawerBody.innerHTML = `
     <div class="mono-tag-dark">[ ${project.type} ]</div>
@@ -250,8 +274,16 @@ function closeDrawer() {
 
 drawerClose?.addEventListener("click", closeDrawer);
 backdrop?.addEventListener("click", closeDrawer);
+drawerPrev?.addEventListener("click", () => openDrawer(activeProjectIdx - 1));
+drawerNext?.addEventListener("click", () => openDrawer(activeProjectIdx + 1));
+
 window.addEventListener("keydown", (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
   if (e.key === "Escape") closeDrawer();
+  if (e.key >= "1" && e.key <= "6") openDrawer(Number(e.key) - 1);
+  if (drawer?.classList.contains("is-open") && e.key === "ArrowLeft") openDrawer(activeProjectIdx - 1);
+  if (drawer?.classList.contains("is-open") && e.key === "ArrowRight") openDrawer(activeProjectIdx + 1);
 });
 
 let toastTimer;
@@ -266,6 +298,8 @@ function showToast(msg) {
 
 function setupFilters() {
   const buttons = document.querySelectorAll(".filter-btn");
+  const search = document.getElementById("certSearch");
+
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
       buttons.forEach((b) => {
@@ -274,8 +308,14 @@ function setupFilters() {
       });
       btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
-      renderCerts(btn.getAttribute("data-filter"));
+      activeIssuer = btn.getAttribute("data-filter") || "All";
+      renderCerts();
     });
+  });
+
+  search?.addEventListener("input", (e) => {
+    activeQuery = e.target.value || "";
+    renderCerts();
   });
 }
 
@@ -342,20 +382,20 @@ function runPreloader() {
     document.body.classList.remove("is-loading");
   };
 
-  setTimeout(finish, 1300);
+  setTimeout(finish, 1200);
 
   const timer = setInterval(() => {
-    progress += 18;
+    progress += 20;
     if (progress >= 100) {
       clearInterval(timer);
       if (counter) counter.textContent = "100";
       if (bar) bar.style.width = "100%";
-      setTimeout(finish, 160);
+      setTimeout(finish, 150);
     } else {
       if (counter) counter.textContent = String(progress).padStart(2, "0");
       if (bar) bar.style.width = `${progress}%`;
     }
-  }, 50);
+  }, 45);
 }
 
 function initMotion() {
@@ -400,7 +440,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderEducation();
   renderProjects();
   renderStack();
-  renderCerts("All");
+  renderCerts();
   setupFilters();
   setupCursor();
   setupTelemetry();
