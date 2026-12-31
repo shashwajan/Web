@@ -3,264 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FF3B00" />
   <title>SHASHWAJAN AKINAPELLY — AI/ML &amp; Full-Stack Developer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-loading">
+<body x-data="portfolioApp()" x-init="init('home')">
+  <div class="telemetry-bar"><div class="telemetry-fill" id="telemetryFill"></div></div>
 
-  <!-- SCROLL TELEMETRY PROGRESS BAR -->
-  <div class="telemetry-bar" aria-hidden="true">
-    <div class="telemetry-fill" id="telemetryFill"></div>
-  </div>
-
-  <!-- CUSTOM BRUTALIST CURSOR -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
-    <span class="cursor-label" id="cursorLabel"></span>
-  </div>
-
-  <!-- KINETIC PRELOADER -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-top">
-      <span class="mono-tag">SYS.INIT // SWISS_BRUTALIST_CORE</span>
-      <span class="mono-tag">STAGE_00</span>
-    </div>
-    <div class="preloader-center">
-      <div class="preloader-counter" id="preloaderCounter">00</div>
-      <span class="preloader-pct">%</span>
-    </div>
-    <div class="preloader-bar-wrap">
-      <div class="preloader-bar" id="preloaderBar"></div>
-    </div>
-  </div>
-
-  <!-- FIXED HEADER -->
-  <header class="site-header" id="siteHeader">
-    <a href="#top" class="brand-mark" data-cursor="TOP">
-      <img src="favicon.svg" alt="" width="24" height="24" class="brand-svg" />
-      <span>SA_//2026</span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary Navigation">
-      <a href="#manifesto" class="nav-link" data-cursor="READ">01/EDU</a>
-      <a href="#projects" class="nav-link" data-cursor="VIEW">02/WORK</a>
-      <a href="#stack" class="nav-link" data-cursor="SPEC">03/STACK</a>
-      <a href="#credentials" class="nav-link" data-cursor="AUDIT">04/CERTS</a>
+  <header class="site-header">
+    <a href="index.html" class="brand-mark"><img src="assets/../favicon.svg" alt="" width="24" height="24" class="brand-svg" /><span>SA_//2027</span></a>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link is-current">00/HOME</a>
+      <a href="projects.html" class="nav-link">01/PROJECTS</a>
+      <a href="stack.html" class="nav-link">02/STACK</a>
+      <a href="credentials.html" class="nav-link">03/CREDENTIALS</a>
     </nav>
-
-    <div class="header-status">
-      <span class="status-dot"></span>
-      <span class="mono-tag" id="headerStage">00_HERO</span>
+    <div class="header-actions">
+      <button class="hud-btn" type="button" @click="exportJson()">JSON</button>
     </div>
   </header>
 
-  <main id="top">
-
-    <!-- STAGE 1: HERO -->
+  <main>
     <section class="hero section-dark" id="hero">
-      <div class="reg-mark reg-tl" aria-hidden="true">+</div>
-      <div class="reg-mark reg-tr" aria-hidden="true">+</div>
-      <div class="reg-mark reg-bl" aria-hidden="true">+</div>
-      <div class="reg-mark reg-br" aria-hidden="true">+</div>
-
-      <svg class="hero-reticle" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-        <circle cx="300" cy="300" r="240" stroke="#1F1F1F" stroke-width="1.5" stroke-dasharray="10 10"/>
-        <circle cx="300" cy="300" r="140" stroke="#1F1F1F" stroke-width="1.5"/>
-        <line x1="0" y1="300" x2="600" y2="300" stroke="#1F1F1F" stroke-width="1.5"/>
-        <line x1="300" y1="0" x2="300" y2="600" stroke="#1F1F1F" stroke-width="1.5"/>
-      </svg>
-
       <div class="hero-meta-row">
-        <span class="mono-tag">[ ID: SHASHWAJAN AKINAPELLY ]</span>
+        <span class="mono-tag">[ SHASHWAJAN AKINAPELLY ]</span>
         <span class="mono-tag">AI/ML &amp; FULL-STACK DEVELOPER</span>
-        <span class="mono-tag">[ KEYS: 1–6 DRAWER / ESC CLOSE ]</span>
+        <span class="mono-tag">MULTI-PAGE EDITION</span>
       </div>
-
-      <div class="hero-title-stack">
-        <div class="hero-line-wrap">
-          <h1 class="hero-display hero-shift-left">SHASHWAJAN</h1>
-        </div>
-        <div class="hero-line-wrap">
-          <h1 class="hero-display hero-outline hero-shift-right">AKINAPELLY</h1>
-        </div>
-        <div class="hero-line-wrap hero-sub-row">
+      <div>
+        <h1 class="hero-display">SHASHWAJAN</h1>
+        <h1 class="hero-display hero-outline">AKINAPELLY</h1>
+        <div class="hero-sub-row">
           <span class="hero-badge-inline">AI/ML</span>
-          <span class="hero-display-sm">&amp; FULL-STACK</span>
-          <span class="hero-display-sm accent-text">SYSTEMS</span>
+          <span class="hero-display-sm">&amp; FULL-STACK SYSTEMS</span>
         </div>
       </div>
-
       <div class="hero-bottom-bar">
         <div class="hero-summary">
-          <p>
-            High-contrast AI/ML engineering, agentic architectures, and full-stack software built with Swiss typographic discipline.
-          </p>
+          <p>Agentic AI pipelines, RAG systems, Rust/Android builds, and full-stack web applications—organized across dedicated routes.</p>
         </div>
-
-        <a href="#projects" class="hero-rotator" aria-label="Scroll to Projects" data-cursor="SCROLL">
-          <svg class="rotator-svg" viewBox="0 0 120 120">
-            <defs>
-              <path id="circlePath" d="M 60, 60 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
-            </defs>
-            <text fill="#F2F0E9" font-family="JetBrains Mono" font-size="9.5" font-weight="700" letter-spacing="2.4">
-              <textPath href="#circlePath">
-                EXPLORE WORK • 2026 • SCROLL DOWN •
-              </textPath>
-            </text>
-          </svg>
-          <span class="rotator-arrow">↓</span>
-        </a>
+        <div class="route-cta-row">
+          <a href="projects.html" class="cta-box primary">WORK INDEX (06)</a>
+          <a href="stack.html" class="cta-box">STACK + VIZ</a>
+          <a href="credentials.html" class="cta-box">CERTS (07)</a>
+        </div>
       </div>
     </section>
 
-    <!-- SIGNAL ORANGE MARQUEE -->
     <div class="marquee marquee-orange" aria-hidden="true">
       <div class="marquee-track">
-        <span>PYTHON</span><span class="sep">///</span>
-        <span>RUST</span><span class="sep">///</span>
-        <span>NEXT.JS</span><span class="sep">///</span>
-        <span>FLUTTER</span><span class="sep">///</span>
-        <span>GEMINI API</span><span class="sep">///</span>
-        <span>AGENTIC AI</span><span class="sep">///</span>
-        <span>RAG (PGVECTOR)</span><span class="sep">///</span>
-        <span>SUPABASE</span><span class="sep">///</span>
-        <span>PYTHON</span><span class="sep">///</span>
-        <span>RUST</span><span class="sep">///</span>
-        <span>NEXT.JS</span><span class="sep">///</span>
-        <span>FLUTTER</span><span class="sep">///</span>
-        <span>GEMINI API</span><span class="sep">///</span>
-        <span>AGENTIC AI</span><span class="sep">///</span>
-        <span>RAG (PGVECTOR)</span><span class="sep">///</span>
-        <span>SUPABASE</span><span class="sep">///</span>
+        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span><span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span><span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span><span>SUPABASE</span><span>///</span>
+        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span><span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span><span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span><span>SUPABASE</span><span>///</span>
       </div>
     </div>
 
-    <!-- STAGE 2: EDUCATION -->
-    <section class="section-light manifesto-section storyboard-band" id="manifesto" data-stage="01_EDU">
+    <section class="section-light" id="manifesto">
       <div class="section-header-bar">
-        <span class="mono-tag-dark">[ 01 // EDUCATION &amp; SPECIALIZATIONS ]</span>
-        <span class="mono-tag-dark">ACADEMIC DOSSIER</span>
+        <span class="mono-tag-dark">[ EDUCATION &amp; SPECIALIZATIONS ]</span>
+        <span class="mono-tag-dark">VERIFIED TRACKS</span>
       </div>
-      <div class="edu-grid" id="eduGrid"></div>
-    </section>
+      <div class="edu-grid">
+        <template x-for="edu in data.education" :key="edu.code">
+          <article class="edu-card">
+            <div class="mono-tag-dark" x-text="edu.code + ' // ' + edu.period"></div>
+            <h2 class="edu-title" x-text="edu.degree"></h2>
+            <p class="mono-tag-dark" x-text="edu.institution"></p>
+            <span class="mono-tag-dark" x-text="edu.track"></span>
+          </article>
+        </template>
+      </div>
 
-    <!-- STAGE 3: PROJECTS -->
-    <section class="section-dark projects-section storyboard-band" id="projects" data-stage="02_WORK">
-      <div class="section-header-bar dark-border">
-        <span class="mono-tag">[ 02 // SELECTED SYSTEMS &amp; BUILDS ]</span>
-        <span class="mono-tag">CLICK ROW OR PRESS 1–6</span>
-      </div>
-      <div class="projects-headline-wrap">
-        <h2 class="section-display">WORK<span class="accent-text">_INDEX</span></h2>
-      </div>
-      <div class="project-list" id="projectList" role="list"></div>
-    </section>
-
-    <!-- BONE MARQUEE -->
-    <div class="marquee marquee-light" aria-hidden="true">
-      <div class="marquee-track marquee-reverse">
-        <span>OLLAMA (QWEN 2.5 3B)</span><span class="sep">■</span>
-        <span>GROQ API</span><span class="sep">■</span>
-        <span>CLAUDE CONSOLE</span><span class="sep">■</span>
-        <span>GOOGLE CLOUD</span><span class="sep">■</span>
-        <span>NVIDIA CLOUD</span><span class="sep">■</span>
-        <span>VERCEL</span><span class="sep">■</span>
-        <span>TYPESCRIPT</span><span class="sep">■</span>
-        <span>DART</span><span class="sep">■</span>
-        <span>OLLAMA (QWEN 2.5 3B)</span><span class="sep">■</span>
-        <span>GROQ API</span><span class="sep">■</span>
-        <span>CLAUDE CONSOLE</span><span class="sep">■</span>
-        <span>GOOGLE CLOUD</span><span class="sep">■</span>
-        <span>NVIDIA CLOUD</span><span class="sep">■</span>
-        <span>VERCEL</span><span class="sep">■</span>
-        <span>TYPESCRIPT</span><span class="sep">■</span>
-        <span>DART</span><span class="sep">■</span>
-      </div>
-    </div>
-
-    <!-- TECH STACK -->
-    <section class="section-light stack-section storyboard-band" id="stack" data-stage="03_STACK">
       <div class="section-header-bar">
-        <span class="mono-tag-dark">[ 03 // ARCHITECTURE &amp; TOOLING ]</span>
-        <span class="mono-tag-dark">5 CORE LAYERS</span>
+        <span class="mono-tag-dark">[ ACADEMIC &amp; ECOSYSTEM PARTNERSHIPS ]</span>
+        <span class="mono-tag-dark">ISSUERS &amp; INSTITUTIONS</span>
       </div>
-      <div class="stack-grid" id="stackGrid"></div>
-    </section>
-
-    <!-- VERIFIED CREDENTIALS -->
-    <section class="section-dark certs-section storyboard-band" id="credentials" data-stage="04_CERTS">
-      <div class="section-header-bar dark-border">
-        <span class="mono-tag">[ 04 // VERIFIED CREDENTIALS ]</span>
-        <span class="mono-tag" id="certCountTag">07 RECORDS</span>
-      </div>
-      <div class="certs-top">
-        <h2 class="section-display">CERTS<span class="accent-text">.LOG</span></h2>
-        <div class="certs-controls">
-          <input
-            type="search"
-            id="certSearch"
-            class="cert-search"
-            placeholder="FILTER TITLE / SKILL / ID..."
-            aria-label="Search certifications"
-          />
-          <div class="filter-bar" role="tablist" aria-label="Filter certifications by issuer">
-            <button class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">ALL (07)</button>
-            <button class="filter-btn" data-filter="Anthropic" role="tab" aria-selected="false">ANTHROPIC (05)</button>
-            <button class="filter-btn" data-filter="Databricks" role="tab" aria-selected="false">DATABRICKS (01)</button>
-            <button class="filter-btn" data-filter="HCLTech" role="tab" aria-selected="false">HCLTECH (01)</button>
+      <div class="partner-grid">
+        <template x-for="p in data.partnerships" :key="p.code">
+          <div class="partner-cell">
+            <span class="mono-tag-dark" x-text="p.code"></span>
+            <strong class="partner-name" x-text="p.name"></strong>
+            <span class="mono-tag-dark" x-text="p.detail"></span>
           </div>
-        </div>
+        </template>
       </div>
-      <div class="cert-ledger" id="certLedger"></div>
     </section>
 
+    <section class="section-dark">
+      <div class="section-header-bar dark-border">
+        <span class="mono-tag">[ SELECTED SYSTEMS PREVIEW ]</span>
+        <a href="projects.html" class="mono-tag accent-text">OPEN FULL INDEX →</a>
+      </div>
+      <template x-for="(p, idx) in data.projects" :key="p.index">
+        <button class="project-row" type="button" @click="openDrawer(idx)">
+          <span class="project-num" x-text="p.index"></span>
+          <span class="project-name" x-text="p.name"></span>
+          <span class="project-desc" x-text="p.short"></span>
+          <span class="mono-tag">SPEC ↗</span>
+        </button>
+      </template>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer section-dark">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-monogram">SA</div>
-        <p class="mono-tag">SHASHWAJAN AKINAPELLY</p>
-        <p class="mono-tag muted">AI/ML &amp; FULL-STACK DEVELOPER</p>
-      </div>
-      <div class="footer-meta">
-        <span class="mono-tag">MODULES: HTML / CSS / JSON / SVG / WEBMANIFEST / JS</span>
-        <span class="mono-tag">EDITION: SWISS BRUTALIST KINETIC</span>
-        <span class="mono-tag accent-text">© 2026 — ALL RIGHTS RESERVED</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer section-dark" id="footerMount"></footer>
 
-  <!-- DRAWER -->
-  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-  <aside class="project-drawer" id="projectDrawer" aria-hidden="true" aria-label="Project Details">
+  <div class="drawer-backdrop" :class="{ 'is-open': drawerOpen }" @click="drawerOpen = false"></div>
+  <aside class="project-drawer" :class="{ 'is-open': drawerOpen }" x-show="activeProject">
     <div class="drawer-header">
-      <span class="mono-tag" id="drawerIndex">PROJECT // 01</span>
-      <div class="drawer-actions">
-        <button class="drawer-nav-btn" id="drawerPrev" aria-label="Previous project">PREV</button>
-        <button class="drawer-nav-btn" id="drawerNext" aria-label="Next project">NEXT</button>
-        <button class="drawer-close" id="drawerClose" aria-label="Close detail drawer">CLOSE [ESC]</button>
+      <span class="mono-tag" x-text="'PROJECT // ' + (activeProject?.index || '')"></span>
+      <button class="drawer-close" type="button" @click="drawerOpen = false">CLOSE</button>
+    </div>
+    <div class="drawer-body" x-show="activeProject">
+      <div class="mono-tag-dark" x-text="activeProject?.type"></div>
+      <h2 class="drawer-title" x-text="activeProject?.name"></h2>
+      <p x-text="activeProject?.summary"></p>
+      <div class="drawer-tags">
+        <template x-for="t in (activeProject?.stack || [])" :key="t"><span class="drawer-tag" x-text="t"></span></template>
       </div>
     </div>
-    <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js" defer></script>
 </body>
 </html>
