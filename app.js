@@ -1,25 +1,20 @@
 /**
- * Shashwajan Akinapelly Portfolio Controller
- * Engineered according to spring physics, duration size hierarchy,
- * and keyboard focus state management.
+ * Shashwajan Akinapelly — Portfolio Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initProjectFiltering();
+  initProjectFilters();
   initModalSystem();
   initConsoleSimulator();
 });
 
-/* ==========================================================
-   1. PROJECT FILTERING CONTROLLER
-   ========================================================== */
-function initProjectFiltering() {
+/* 1. Category Filtering */
+function initProjectFilters() {
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Manage ARIA tab state
       filterButtons.forEach(b => {
         b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
@@ -33,7 +28,6 @@ function initProjectFiltering() {
         const category = card.getAttribute('data-category');
         if (filter === 'all' || category === filter) {
           card.style.display = 'flex';
-          // Cross-fade opacity under reduced motion or clean transition
           requestAnimationFrame(() => {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
@@ -43,16 +37,14 @@ function initProjectFiltering() {
           card.style.transform = 'translateY(8px)';
           setTimeout(() => {
             card.style.display = 'none';
-          }, 150); // Exit duration 150ms
+          }, 150); // 150ms subtle exit
         }
       });
     });
   });
 }
 
-/* ==========================================================
-   2. ACCESSIBLE MODAL CONTROLLER (Spring Enter / 150ms Exit)
-   ========================================================== */
+/* 2. Accessible Modal Controller */
 const PROJECT_DETAILS = {
   omnidoc: {
     title: "OmniDoc AI — Architecture",
@@ -140,12 +132,10 @@ function initModalSystem() {
 
   modalCloseBtn.addEventListener('click', closeModal);
 
-  // Close on Backdrop Click
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) closeModal();
   });
 
-  // APG Keyboard Escape Pattern
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
       closeModal();
@@ -153,9 +143,7 @@ function initModalSystem() {
   });
 }
 
-/* ==========================================================
-   3. INTERACTIVE TERMINAL SIMULATOR
-   ========================================================== */
+/* 3. Terminal Trace Simulator */
 function initConsoleSimulator() {
   const runBtn = document.getElementById('run-agent-btn');
   const outputContainer = document.getElementById('console-output');
@@ -182,7 +170,7 @@ function initConsoleSimulator() {
 
         p.textContent = step.text;
         outputContainer.appendChild(p);
-        outputContainer.scrollTop = outputContainer.scrollHeight;
+        outputContainer.scrollHeight;
 
         if (index === traceSteps.length - 1) {
           runBtn.disabled = false;
