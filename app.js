@@ -91,13 +91,26 @@ function showToast(msg) {
   window.__toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2200);
 }
 
+function downloadBlob(name, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`EXPORTED ${name}`);
+}
+
 function portfolioApp() {
   return {
     route: "home",
     data: EMBEDDED_DATA,
     issuer: "All",
     query: "",
+    stackFilter: "All",
     drawerOpen: false,
+    activeIndex: 0,
     activeProject: null,
     async init(route) {
       this.route = route;
@@ -109,12 +122,35 @@ function portfolioApp() {
       } catch {
         this.data = EMBEDDED_DATA;
       }
-      if (route === "stack") this.mountChart();
+      window.addEventListener("keydown", (e) => {
+        if (!this.drawerOpen) return;
+        if (e.key === "Escape") this.drawerOpen = false;
+        if (e.key === "ArrowLeft") this.stepDrawer(-1);
+        if (e.key === "ArrowRight") this.stepDrawer(1);
+      });
+      if (route === "stack") {
+        this.mountChart();
+        this.mountMatrix();
+      }
       if (route === "home") this.mountMotion();
     },
+    projectTags() {
+      const set = new Set(["All"]);
+      this.data.projects.forEach((p) => p.stack.forEach((t) => set.add(t)));
+      return Array.from(set);
+    },
+    filteredProjects() {
+      if (this.stackFilter === "All") return this.data.projects;
+      return this.data.projects.filter((p) => p.stack.includes(this.stackFilter));
+    },
     openDrawer(idx) {
-      this.activeProject = this.data.projects[idx] || this.data.projects[0];
+      const safeIdx = idx < 0 ? 0 : idx;
+      this.activeIndex = (safeIdx + this.data.projects.length) % this.data.projects.length;
+      this.activeProject = this.data.projects[this.activeIndex];
       this.drawerOpen = true;
+    },
+    stepDrawer(delta) {
+      this.openDrawer(this.activeIndex + delta);
     },
     filteredCerts() {
       const q = this.query.trim().toLowerCase();
@@ -130,14 +166,26 @@ function portfolioApp() {
       else showToast(`ID: ${id}`);
     },
     exportJson() {
-      const blob = new Blob([JSON.stringify(this.data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "shashwajan-portfolio.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("EXPORTED shashwajan-portfolio.json");
+      downloadBlob("shashwajan-portfolio.json", JSON.stringify(this.data, null, 2), "application/json");
+    },
+    exportCsv() {
+      const rows = [["Issuer", "Date", "Title", "Credential ID", "Skills"]];
+      this.data.certifications.forEach((c) => rows.push([c.issuer, c.date, c.title, c.id || "", c.skills]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadBlob("shashwajan-certifications.csv", csv, "text/csv");
+    },
+    exportMd() {
+      const md = [
+        `# ${this.data.identity.name}`,
+        `**${this.data.identity.role}**`,
+        "",
+        "## Projects",
+        ...this.data.projects.map((p) => `- **${p.index} ${p.name}** — ${p.short}`),
+        "",
+        "## Certifications",
+        ...this.data.certifications.map((c) => `- ${c.title} (${c.issuer}, ${c.date})${c.id ? ` — \`${c.id}\`` : ""}`)
+      ].join("\n");
+      downloadBlob("dossier-manifest.md", md, "text/markdown");
     },
     mountChart() {
       const canvas = document.getElementById("stackChart");
@@ -163,6 +211,44 @@ function portfolioApp() {
             y: { min: 0, max: 100, ticks: { color: "#050505", font: { family: "JetBrains Mono" } }, grid: { color: "rgba(5,5,5,0.18)" } }
           }
         }
+      });
+    },
+    mountMatrix() {
+      const canvas = document.getElementById("stackMatrix");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const cols = this.data.stack.length;
+      const rows = this.data.projects.length;
+      const padX = 160;
+      const padY = 42;
+      const cellW = Math.max(60, (canvas.width - padX - 16) / cols);
+      const cellH = Math.max(24, (canvas.height - padY - 12) / rows);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 11px monospace";
+      ctx.fillStyle = "#050505";
+
+      this.data.stack.forEach((layer, c) => {
+        ctx.fillText(layer.title.toUpperCase(), padX + c * cellW + 6, 24);
+      });
+
+      this.data.projects.forEach((proj, r) => {
+        const y = padY + r * cellH;
+        ctx.fillStyle = "#050505";
+        ctx.fillText(`${proj.index} ${proj.name}`, 8, y + cellH * 0.65);
+
+        this.data.stack.forEach((layer, c) => {
+          const x = padX + c * cellW;
+          const hit = proj.stack.some((tech) =>
+            layer.items.some((item) => item.toLowerCase().includes(tech.toLowerCase()) || tech.toLowerCase().includes(item.toLowerCase()))
+          );
+          ctx.fillStyle = hit ? "#FF3B00" : "#E5E2D9";
+          ctx.fillRect(x, y, cellW - 6, cellH - 5);
+          ctx.strokeStyle = "#050505";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x, y, cellW - 6, cellH - 5);
+        });
       });
     },
     mountMotion() {

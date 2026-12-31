@@ -29,6 +29,10 @@
     <div class="viz-panel">
       <div class="viz-box"><canvas id="stackChart"></canvas></div>
     </div>
+    <div class="matrix-wrap">
+      <div class="mono-tag-dark" style="margin-bottom:0.75rem;">PROJECT × STACK COVERAGE MATRIX</div>
+      <canvas id="stackMatrix" class="matrix-canvas" width="920" height="240"></canvas>
+    </div>
     <div class="stack-grid">
       <template x-for="layer in data.stack" :key="layer.code">
         <div class="stack-col">
@@ -43,8 +47,8 @@
 
   <footer class="site-footer section-dark" id="footerMount"></footer>
   <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
 </body>
 </html>

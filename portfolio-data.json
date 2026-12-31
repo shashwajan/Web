@@ -16,16 +16,14 @@
       "period": "OCT 2026 — PRESENT",
       "degree": "B.Tech in Computer Science & Engineering (AI & ML)",
       "institution": "KG Reddy College of Engineering & Technology (KGRCET)",
-      "track": "CORE TRACK: ARTIFICIAL INTELLIGENCE",
-      "badge": "ACTIVE"
+      "track": "CORE TRACK: ARTIFICIAL INTELLIGENCE"
     },
     {
       "code": "A_02",
       "period": "OCN AI LEARNER",
       "degree": "Micro-Specialization in Generative AI & Agentic AI",
       "institution": "IIT Kharagpur",
-      "track": "FOCUS: AGENTIC SYSTEMS & LLMS",
-      "badge": "VERIFIED"
+      "track": "FOCUS: AGENTIC SYSTEMS & LLMS"
     }
   ],
   "projects": [
