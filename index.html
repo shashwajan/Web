@@ -3,138 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHASHWAJAN AKINAPELLY — AI/ML &amp; Full-Stack Developer</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Shashwajan Akinapelly — AI Systems & Autonomous Agents</title>
+  <meta name="description" content="Portfolio of Shashwajan Akinapelly — AI/ML developer building autonomous agent runtimes, local-first tools, and multimodal AI applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 </head>
-<body x-data="portfolioApp()" x-init="init('home')">
-  <div class="telemetry-bar"><div class="telemetry-fill" id="telemetryFill"></div></div>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">SA</div>
+      <div class="preloader-bar"><div class="preloader-progress"></div></div>
+      <div class="preloader-text">Initializing systems</div>
+    </div>
+  </div>
 
-  <header class="site-header">
-    <a href="index.html" class="brand-mark"><img src="favicon.svg" alt="" width="24" height="24" class="brand-svg" /><span>SA_//2027</span></a>
-    <nav class="site-nav">
-      <a href="index.html" class="nav-link is-current">00/HOME</a>
-      <a href="projects.html" class="nav-link">01/PROJECTS</a>
-      <a href="stack.html" class="nav-link">02/STACK</a>
-      <a href="credentials.html" class="nav-link">03/CREDENTIALS</a>
-    </nav>
-    <div class="header-actions">
-      <button class="hud-btn-ghost" type="button" @click="exportCsv()">CSV</button>
-      <button class="hud-btn-ghost" type="button" @click="exportMd()">MD</button>
-      <button class="hud-btn" type="button" @click="exportJson()">JSON</button>
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo" data-magnetic>
+      <span class="logo-mark">SA</span>
+      <span class="logo-text">Shashwajan</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="nav-link" data-magnetic>About</a>
+      <a href="#projects" class="nav-link" data-magnetic>Projects</a>
+      <a href="#credentials" class="nav-link" data-magnetic>Credentials</a>
+      <a href="#lab" class="nav-link" data-magnetic>Lab</a>
+      <a href="#contact" class="nav-link nav-cta" data-magnetic>Contact</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#credentials" class="mobile-link">Credentials</a>
+    <a href="#lab" class="mobile-link">Lab</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="status-dot"></span>
+        Available for collaboration
+      </div>
+      <h1 class="hero-title">
+        <span class="line">Shashwajan</span>
+        <span class="line accent">Akinapelly</span>
+      </h1>
+      <p class="hero-role">Founder · Developer · Engineer · AI Systems</p>
+      <p class="hero-bio">
+        Building autonomous agent runtimes, local-first tools, and multimodal AI applications. 
+        Turning LLM research into fast, practical, open-source software.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary" data-magnetic>
+          <span>View Work</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost" data-magnetic>
+          <span>Get in touch</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
     </div>
   </header>
 
-  <main>
-    <section class="hero section-dark" id="hero">
-      <div class="hero-meta-row">
-        <span class="mono-tag">[ SHASHWAJAN AKINAPELLY ]</span>
-        <span class="mono-tag">AI/ML &amp; FULL-STACK DEVELOPER</span>
-        <span class="mono-tag">MULTI-PAGE EDITION</span>
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 — About</span>
+        <h2 class="section-title">Engineering autonomous systems</h2>
       </div>
-      <div>
-        <h1 class="hero-display">SHASHWAJAN</h1>
-        <h1 class="hero-display hero-outline">AKINAPELLY</h1>
-        <div class="hero-sub-row">
-          <span class="hero-badge-inline">AI/ML</span>
-          <span class="hero-display-sm">&amp; FULL-STACK SYSTEMS</span>
-        </div>
-      </div>
-      <div class="hero-bottom-bar">
-        <div class="hero-summary">
-          <p>Agentic AI pipelines, RAG systems, Rust/Android builds, and full-stack web applications—organized across dedicated routes.</p>
-        </div>
-        <div class="route-cta-row">
-          <a href="projects.html" class="cta-box primary">WORK INDEX (06)</a>
-          <a href="stack.html" class="cta-box">STACK + VIZ</a>
-          <a href="credentials.html" class="cta-box">CERTS (07)</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee marquee-orange" aria-hidden="true">
-      <div class="marquee-track">
-        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span><span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span><span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span><span>SUPABASE</span><span>///</span>
-        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span><span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span><span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span><span>SUPABASE</span><span>///</span>
-      </div>
-    </div>
-
-    <section class="section-light" id="manifesto">
-      <div class="section-header-bar">
-        <span class="mono-tag-dark">[ EDUCATION &amp; SPECIALIZATIONS ]</span>
-        <span class="mono-tag-dark">VERIFIED TRACKS</span>
-      </div>
-      <div class="edu-grid">
-        <template x-for="edu in data.education" :key="edu.code">
-          <article class="edu-card">
-            <div class="mono-tag-dark" x-text="edu.code + ' // ' + edu.period"></div>
-            <h2 class="edu-title" x-text="edu.degree"></h2>
-            <p class="mono-tag-dark" x-text="edu.institution"></p>
-            <span class="mono-tag-dark" x-text="edu.track"></span>
-          </article>
-        </template>
-      </div>
-
-      <div class="section-header-bar">
-        <span class="mono-tag-dark">[ ACADEMIC &amp; ECOSYSTEM PARTNERSHIPS ]</span>
-        <span class="mono-tag-dark">ISSUERS &amp; INSTITUTIONS</span>
-      </div>
-      <div class="partner-grid">
-        <template x-for="p in data.partnerships" :key="p.code">
-          <div class="partner-cell">
-            <span class="mono-tag-dark" x-text="p.code"></span>
-            <strong class="partner-name" x-text="p.name"></strong>
-            <span class="mono-tag-dark" x-text="p.detail"></span>
-          </div>
-        </template>
-      </div>
-    </section>
-
-    <section class="section-dark">
-      <div class="section-header-bar dark-border">
-        <span class="mono-tag">[ SELECTED SYSTEMS PREVIEW ]</span>
-        <a href="projects.html" class="mono-tag accent-text">OPEN FULL INDEX →</a>
-      </div>
-      <template x-for="(p, idx) in data.projects" :key="p.index">
-        <button class="project-row" type="button" @click="openDrawer(idx)">
-          <span class="project-num" x-text="p.index"></span>
-          <span class="project-name" x-text="p.name"></span>
-          <span class="project-desc" x-text="p.short"></span>
-          <span class="mono-tag">SPEC ↗</span>
-        </button>
-      </template>
-    </section>
-  </main>
-
-  <footer class="site-footer section-dark" id="footerMount"></footer>
-
-  <div class="drawer-backdrop" :class="{ 'is-open': drawerOpen }" @click="drawerOpen = false"></div>
-  <aside class="project-drawer" :class="{ 'is-open': drawerOpen }" x-show="activeProject">
-    <div class="drawer-header">
-      <span class="mono-tag" x-text="'PROJECT // ' + (activeProject?.index || '')"></span>
-      <div class="drawer-actions">
-        <button class="drawer-nav" type="button" @click="stepDrawer(-1)">PREV</button>
-        <button class="drawer-nav" type="button" @click="stepDrawer(1)">NEXT</button>
-        <button class="drawer-close" type="button" @click="drawerOpen = false">CLOSE</button>
-      </div>
-    </div>
-    <div class="drawer-body" x-show="activeProject">
-      <div class="mono-tag-dark" x-text="activeProject?.type"></div>
-      <h2 class="drawer-title" x-text="activeProject?.name"></h2>
-      <p x-text="activeProject?.summary"></p>
-      <div class="drawer-tags">
-        <template x-for="t in (activeProject?.stack || [])" :key="t"><span class="drawer-tag" x-text="t"></span></template>
-      </div>
-    </div>
-  </aside>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
-</body>
-</html>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead">
+            I am a first-year B.Tech student in Computer Science and Engineering (AI & ML) at KG Reddy College of Engineering & Technology (KGRCET) in Hyderabad, and a shortlisted lea
+... 
