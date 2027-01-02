@@ -3,97 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shashwajan Akinapelly — AI Systems & Autonomous Agents</title>
-  <meta name="description" content="Portfolio of Shashwajan Akinapelly — AI/ML developer building autonomous agent runtimes, local-first tools, and multimodal AI applications." />
+  <title>Shashwajan Akinapelly — AI/ML &amp; Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-logo">SA</div>
-      <div class="preloader-bar"><div class="preloader-progress"></div></div>
-      <div class="preloader-text">Initializing systems</div>
-    </div>
+  <div class="telemetry-bar" aria-hidden="true">
+    <div class="telemetry-fill" id="telemetryFill"></div>
   </div>
 
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursor-follower"></div>
-
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <a href="#hero" class="nav-logo" data-magnetic>
-      <span class="logo-mark">SA</span>
-      <span class="logo-text">Shashwajan</span>
+  <header class="site-header">
+    <a href="#hero" class="brand-mark">
+      <img src="favicon.svg" alt="" width="24" height="24" class="brand-svg" />
+      <span>SA_//2027</span>
     </a>
-    <div class="nav-links">
-      <a href="#about" class="nav-link" data-magnetic>About</a>
-      <a href="#projects" class="nav-link" data-magnetic>Projects</a>
-      <a href="#credentials" class="nav-link" data-magnetic>Credentials</a>
-      <a href="#lab" class="nav-link" data-magnetic>Lab</a>
-      <a href="#contact" class="nav-link nav-cta" data-magnetic>Contact</a>
-    </div>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
-      <span></span><span></span>
-    </button>
-  </nav>
 
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#about" class="mobile-link">About</a>
-    <a href="#projects" class="mobile-link">Projects</a>
-    <a href="#credentials" class="mobile-link">Credentials</a>
-    <a href="#lab" class="mobile-link">Lab</a>
-    <a href="#contact" class="mobile-link">Contact</a>
-  </div>
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#education" class="nav-link">01/EDU</a>
+      <a href="#projects" class="nav-link">02/WORK</a>
+      <a href="#stack" class="nav-link">03/STACK</a>
+      <a href="#credentials" class="nav-link">04/CERTS</a>
+    </nav>
 
-  <!-- Hero -->
-  <header class="hero" id="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="status-dot"></span>
-        Available for collaboration
-      </div>
-      <h1 class="hero-title">
-        <span class="line">Shashwajan</span>
-        <span class="line accent">Akinapelly</span>
-      </h1>
-      <p class="hero-role">Founder · Developer · Engineer · AI Systems</p>
-      <p class="hero-bio">
-        Building autonomous agent runtimes, local-first tools, and multimodal AI applications. 
-        Turning LLM research into fast, practical, open-source software.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary" data-magnetic>
-          <span>View Work</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#contact" class="btn btn-ghost" data-magnetic>
-          <span>Get in touch</span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
+    <div class="header-status">
+      <span class="status-dot"></span>
+      <span class="mono-tag" id="headerStage">00_HERO</span>
     </div>
   </header>
 
-  <!-- About -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">01 — About</span>
-        <h2 class="section-title">Engineering autonomous systems</h2>
+  <main>
+    <section class="hero section-dark" id="hero" data-stage="00_HERO">
+      <div class="hero-meta-row">
+        <span class="mono-tag">[ SHASHWAJAN AKINAPELLY ]</span>
+        <span class="mono-tag">AI/ML &amp; FULL-STACK DEVELOPER</span>
+        <span class="mono-tag">[ INDEX: 00—06 ]</span>
       </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="lead">
-            I am a first-year B.Tech student in Computer Science and Engineering (AI & ML) at KG Reddy College of Engineering & Technology (KGRCET) in Hyderabad, and a shortlisted lea
-... 
+
+      <div class="hero-title-stack">
+        <h1 class="hero-display">SHASHWAJAN</h1>
+        <h1 class="hero-display hero-outline">AKINAPELLY</h1>
+        <div class="hero-sub-row">
+          <span class="hero-badge">AI/ML</span>
+          <span class="hero-display-sm">&amp; FULL-STACK</span>
+          <span class="hero-display-sm accent-text">SYSTEMS</span>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <p class="hero-summary">
+          High-contrast AI/ML engineering, agentic architectures, and full-stack software built with Swiss typographic discipline.
+        </p>
+        <a href="#projects" class="cta-btn">EXPLORE WORK (06) ↓</a>
+      </div>
+    </section>
+
+    <div class="marquee marquee-orange" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span>
+        <span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span>
+        <span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span>
+        <span>SUPABASE</span><span>///</span>
+        <span>PYTHON</span><span>///</span><span>RUST</span><span>///</span>
+        <span>NEXT.JS</span><span>///</span><span>FLUTTER</span><span>///</span>
+        <span>GEMINI API</span><span>///</span><span>RAG (PGVECTOR)</span><span>///</span>
+        <span>SUPABASE</span><span>///</span>
+      </div>
+    </div>
+
+    <section class="section-light band" id="education" data-stage="01_EDU">
+      <div class="section-bar light-border">
+        <span class="mono-tag-dark">[ 01 // EDUCATION &amp; SPECIALIZATIONS ]</span>
+        <span class="mono-tag-dark">ACADEMIC DOSSIER</span>
+      </div>
+      <div class="edu-grid" id="eduGrid"></div>
+    </section>
+
+    <section class="section-dark band" id="projects" data-stage="02_WORK">
+      <div class="section-bar dark-border">
+        <span class="mono-tag">[ 02 // SELECTED SYSTEMS &amp; BUILDS ]</span>
+        <span class="mono-tag">CLICK ANY ROW FOR SPEC SHEET</span>
+      </div>
+      <div class="headline-pad">
+        <h2 class="section-display">WORK<span class="accent-text">_INDEX</span></h2>
+      </div>
+      <div id="projectList"></div>
+    </section>
+
+    <section class="section-light band" id="stack" data-stage="03_STACK">
+      <div class="section-bar light-border">
+        <span class="mono-tag-dark">[ 03 // ARCHITECTURE &amp; TOOLING ]</span>
+        <span class="mono-tag-dark">5 CORE LAYERS</span>
+      </div>
+      <div class="stack-grid" id="stackGrid"></div>
+    </section>
+
+    <section class="section-dark band" id="credentials" data-stage="04_CERTS">
+      <div class="section-bar dark-border">
+        <span class="mono-tag">[ 04 // VERIFIED CREDENTIALS ]</span>
+        <span class="mono-tag" id="certCount">07 RECORDS</span>
+      </div>
+      <div class="certs-top">
+        <h2 class="section-display">CERTS<span class="accent-text">.LOG</span></h2>
+        <div class="certs-controls">
+          <input
+            type="search"
+            id="certSearch"
+            class="cert-search"
+            placeholder="SEARCH TITLE / SKILL / ID..."
+            aria-label="Search certifications"
+          />
+          <div class="filter-bar" id="filterBar">
+            <button type="button" class="filter-btn is-active" data-filter="All">ALL (07)</button>
+            <button type="button" class="filter-btn" data-filter="Anthropic">ANTHROPIC (05)</button>
+            <button type="button" class="filter-btn" data-filter="Databricks">DATABRICKS (01)</button>
+            <button type="button" class="filter-btn" data-filter="HCLTech">HCLTECH (01)</button>
+          </div>
+        </div>
+      </div>
+      <div id="certLedger"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-dark">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-monogram">SA</div>
+        <p class="mono-tag">SHASHWAJAN AKINAPELLY</p>
+        <p class="mono-tag muted">AI/ML &amp; FULL-STACK DEVELOPER</p>
+      </div>
+      <div class="footer-meta">
+        <span class="mono-tag">INSTITUTIONS: KGRCET · IIT KHARAGPUR (OCN)</span>
+        <span class="mono-tag">ISSUERS: ANTHROPIC · DATABRICKS · HCLTECH</span>
+        <span class="mono-tag accent-text">© 2027 — ALL RIGHTS RESERVED</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="project-drawer" id="projectDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="mono-tag" id="drawerIndex">PROJECT // 01</span>
+      <div class="drawer-actions">
+        <button type="button" class="drawer-btn" id="drawerPrev">PREV</button>
+        <button type="button" class="drawer-btn" id="drawerNext">NEXT</button>
+        <button type="button" class="drawer-btn" id="drawerClose">CLOSE [ESC]</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="projects.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
